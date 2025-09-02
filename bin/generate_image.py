@@ -12,6 +12,7 @@ import tifffile as tf
 from process_spaceranger import visium_label
 from process_xenium import xenium_label
 from process_merscope import merscope_label, merscope_raw
+from process_stereo import stereo_label
 
 
 def create_img(
@@ -48,6 +49,8 @@ def create_img(
             merscope_label(stem, file_path, **args)
         elif file_type == "xenium":
             xenium_label(stem, file_path, **args)
+        elif file_type == "stereo":
+            stereo_label(stem, file_path, **args)
     elif img_type == "raw":
         if file_type == "merscope":
             merscope_raw(stem, file_path, **args)

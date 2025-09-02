@@ -14,6 +14,7 @@ from process_molecules import tsv_to_json
 from process_spaceranger import spaceranger_to_zarr
 from process_merscope import merscope_to_zarr
 from process_xenium import xenium_to_zarr
+from process_stereo import stereo_to_zarr
 
 
 def process(file_type: str, path: str, stem: str, args: dict[str, T.Any] = {}) -> str:
@@ -38,6 +39,7 @@ def process(file_type: str, path: str, stem: str, args: dict[str, T.Any] = {}) -
         "merscope": merscope_to_zarr,
         "h5ad": h5ad_to_zarr,
         "molecules": tsv_to_json,
+        "stereo": stereo_to_zarr,
     }
 
     out_file = func_dict[file_type](path=path, stem=stem, **args)
